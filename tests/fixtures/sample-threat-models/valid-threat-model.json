@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "scope": {
+    "repository": "fixture-nextjs-ai-saas",
+    "commit": "fixture",
+    "overlays": [
+      "overlays/languages/typescript.md",
+      "overlays/frameworks/nextjs.md",
+      "overlays/frameworks/kubernetes-docker.md",
+      "overlays/domains/auth-oidc-jwt.md",
+      "overlays/domains/multi-tenant-saas.md",
+      "overlays/domains/ai-llm-mcp.md",
+      "overlays/domains/cicd-supply-chain.md",
+      "overlays/domains/api-rest-graphql.md"
+    ]
+  },
+  "trustBoundaries": [
+    { "id": "TB-1", "name": "Internet -> Next.js API", "description": "Untrusted client to API route" },
+    { "id": "TB-2", "name": "App -> LLM Provider", "description": "Next.js handler to OpenAI API" }
+  ],
+  "threats": [
+    {
+      "id": "TM-001",
+      "title": "Unauthenticated Access and Client-Controlled Tenant ID on Chat Endpoint",
+      "stride": "Spoofing",
+      "stridePlus": ["multi-tenancy"],
+      "trustBoundary": "TB-1",
+      "likelihood": "high",
+      "impact": "critical",
+      "status": "open",
+      "evidence": ["src/app/api/chat/route.ts:3-10"],
+      "mitigation": "Enforce next-auth session verification and derive tenantId from verified membership."
+    },
+    {
+      "id": "TM-002",
+      "title": "Unvalidated Prompt Input Sent Directly to LLM Provider",
+      "stride": "Tampering",
+      "stridePlus": ["ai-llm-mcp"],
+      "trustBoundary": "TB-2",
+      "likelihood": "high",
+      "impact": "medium",
+      "status": "open",
+      "evidence": ["src/app/api/chat/route.ts:4-9"],
+      "mitigation": "Validate prompt input with Zod schema and length limits."
+    },
+    {
+      "id": "TM-003",
+      "title": "Missing Audit Trail for LLM API Invocations",
+      "stride": "Repudiation",
+      "stridePlus": ["multi-tenancy"],
+      "trustBoundary": "TB-1",
+      "likelihood": "medium",
+      "impact": "low",
+      "status": "open",
+      "evidence": ["src/app/api/chat/route.ts:3-11"],
+      "mitigation": "Emit structured audit logs with verified actor and tenant IDs."
+    },
+    {
+      "id": "TM-004",
+      "title": "Unthrottled OpenAI Endpoint Enables Token Exhaustion (Denial of Wallet)",
+      "stride": "Denial of Service",
+      "stridePlus": ["ai-llm-mcp"],
+      "trustBoundary": "TB-1",
+      "likelihood": "high",
+      "impact": "high",
+      "status": "open",
+      "evidence": ["src/app/api/chat/route.ts:5-9"],
+      "mitigation": "Add per-tenant rate limits and max_output_tokens caps."
+    }
+  ]
+}

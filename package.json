@@ -1,0 +1,27 @@
+{
+  "name": "stride-threat-model-skill",
+  "version": "1.0.0",
+  "description": "Modular, open-source Agent Skills repository for evidence-backed STRIDE and STRIDE+ software threat modelling.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint:repo": "node skills/threat-model/scripts/validate-repo.mjs .",
+    "detect": "node skills/threat-model/scripts/detect-stack.mjs .",
+    "check": "npm run lint:repo && npm test"
+  },
+  "keywords": [
+    "agent-skills",
+    "threat-modeling",
+    "stride",
+    "appsec",
+    "security",
+    "claude-code",
+    "cursor",
+    "codex",
+    "opencode"
+  ]
+}

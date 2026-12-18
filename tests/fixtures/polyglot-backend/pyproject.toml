@@ -1,0 +1,8 @@
+[project]
+name = "polyglot-py-api"
+version = "0.1.0"
+dependencies = [
+  "fastapi>=0.115.0",
+  "fastmcp>=0.4.0",
+  "sqlalchemy>=2.0.0",
+]

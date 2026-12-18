@@ -1,0 +1,11 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id        String @id @default(cuid())
+  tenantId  String
+  title     String
+  content   String
+}
